@@ -260,10 +260,16 @@
   }
 }
 
-/* The Market Research link made the desktop row too wide just above the lg
-   breakpoint, squeezing the brand name; tighten the type a little there. */
-@media (min-width: 1024px) and (max-width: 1199px) {
+/* The Market Research and Fractional Sales links make the desktop row too wide
+   just above the lg breakpoint, squeezing the brand name; tighten the type there. */
+@media (min-width: 1024px) and (max-width: 1279px) {
   .brandText {
     font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1149px) {
+  .brandText {
+    font-size: 1.0625rem;
   }
 }

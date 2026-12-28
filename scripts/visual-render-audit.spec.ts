@@ -115,6 +115,13 @@ const routes = [
     text: /Current Opportunities/i,
   },
   {
+    name: "fractional-sales",
+    path: "/fractional-sales",
+    title: /Fractional Sales & Business Development/i,
+    heading: /Fractional U.S. Sales & Business Development/i,
+    text: /Cold Outreach/i,
+  },
+  {
     name: "market-research",
     path: "/market-research",
     title: /Market Research/i,

@@ -357,18 +357,44 @@
   }
 }
 
-/* Room for the Market Research link between 1024px and 1199px. */
-@media (min-width: 1024px) and (max-width: 1199px) {
+/* Room for the Market Research and Fractional Sales links in the desktop row. */
+@media (min-width: 1024px) {
   .menu {
     gap: 0.25rem;
   }
 
-  .navLink {
-    padding-inline: 0.5rem;
+  .menu .navLink {
+    padding-inline: 0.45rem;
+    font-size: 0.78rem;
   }
 
-  .cta {
-    padding-inline: 1rem;
+  .dropdownCareers {
+    margin-right: 0.25rem;
+  }
+
+  .ctaWrap .cta {
+    padding-inline: 0.9rem;
     font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .menu {
+    gap: 0;
+  }
+
+  .menu .navLink {
+    font-size: 0.75rem;
+  }
+
+  .ctaWrap .cta {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1149px) {
+  .menu .navLink {
+    padding-inline: 0.25rem;
+    font-size: 0.69rem;
   }
 }

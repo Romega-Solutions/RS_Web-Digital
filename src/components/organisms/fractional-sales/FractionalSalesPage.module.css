@@ -1,0 +1,311 @@
+@reference "../../../app/globals.css";
+
+.hero {
+  @apply relative isolate overflow-hidden bg-brand-secondary text-white;
+  min-height: var(--page-hero-min-height);
+  padding-inline: var(--layout-gutter);
+}
+
+.heroInner {
+  @apply relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start justify-center;
+  min-height: var(--page-hero-content-min-height);
+  padding-top: calc(var(--site-header-height, 5rem) + var(--space-7));
+  padding-bottom: var(--space-8);
+}
+
+.eyebrow {
+  @apply mb-4 text-sm font-bold uppercase tracking-[0.16em] text-brand-primary;
+  font-family: var(--font-body);
+}
+
+.heroTitle {
+  @apply max-w-5xl text-[2.15rem] leading-[1.05] tracking-tight text-white md:text-[3.35rem];
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.heroCopy {
+  @apply mt-6 max-w-3xl text-lg leading-snug text-white/95 md:text-2xl;
+  font-family: var(--font-body);
+}
+
+.heroNote {
+  @apply mt-3 max-w-3xl text-base leading-relaxed text-white/85;
+  font-family: var(--font-body);
+}
+
+.actions {
+  @apply mt-8 flex flex-wrap items-center gap-3;
+}
+
+.secondaryLink {
+  @apply inline-flex min-h-11 items-center justify-center rounded-full px-5 text-sm font-bold uppercase text-white no-underline;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+  font-family: var(--font-poppins), "Poppins", sans-serif;
+}
+
+.secondaryLink:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
+.secondaryLink:focus-visible {
+  background: rgb(255 255 255 / 0.12);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.emailLink {
+  @apply normal-case;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.theme {
+  @apply mt-8 flex flex-wrap items-center gap-2 text-sm font-semibold text-white/90;
+  font-family: var(--font-body);
+}
+
+.theme li {
+  @apply flex items-center gap-2;
+}
+
+.themeStep {
+  @apply rounded-full bg-white/10 px-3 py-1;
+}
+
+.themeArrow {
+  @apply text-brand-primary;
+}
+
+.section {
+  @apply bg-white text-black;
+  padding-block: var(--section-space);
+  padding-inline: var(--layout-gutter);
+  scroll-margin-top: var(--site-header-height, 5rem);
+}
+
+.sectionAlt {
+  background: #f4f6fb;
+}
+
+.inner {
+  @apply mx-auto flex w-full max-w-6xl flex-col;
+}
+
+.heading {
+  @apply text-3xl leading-tight font-bold text-brand-secondary md:text-[2.6rem];
+  font-family: var(--font-body);
+  text-wrap: balance;
+}
+
+.subheading {
+  @apply mt-10 text-2xl leading-tight font-bold text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.message {
+  @apply border-l-4 border-brand-primary pl-4 font-semibold text-black/90;
+}
+
+.lead {
+  @apply mt-4 max-w-3xl text-base leading-relaxed text-black/80 md:text-lg;
+  font-family: var(--font-body);
+}
+
+.stack {
+  @apply mt-6 flex max-w-3xl flex-col gap-4 text-base leading-relaxed text-black/80;
+  font-family: var(--font-body);
+}
+
+.cardGrid {
+  @apply mt-8 grid grid-cols-1 gap-4 md:grid-cols-2;
+}
+
+.card {
+  @apply rounded-2xl bg-white p-5;
+  box-shadow: 0 12px 32px rgb(16 24 40 / 0.08);
+}
+
+.card:last-child:nth-child(odd) {
+  @apply md:col-span-2;
+}
+
+.cardTitle {
+  @apply text-lg font-bold text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.cardCopy {
+  @apply mt-2 text-sm leading-relaxed text-black/75 md:text-base;
+  font-family: var(--font-body);
+}
+
+.workList {
+  @apply mt-4 grid list-disc grid-cols-1 gap-x-8 gap-y-2 pl-5 text-base leading-relaxed text-black/85 marker:text-brand-secondary md:grid-cols-2;
+  font-family: var(--font-body);
+}
+
+.pills {
+  @apply mt-6 flex flex-wrap gap-2;
+}
+
+.pill {
+  @apply rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-secondary;
+  box-shadow: inset 0 0 0 1px rgb(53 141 240 / 0.28);
+  font-family: var(--font-body);
+}
+
+.researchLink {
+  @apply mt-2 inline-flex min-h-11 self-start items-center font-semibold text-brand-secondary underline underline-offset-4;
+}
+
+.tiers {
+  @apply mt-8 grid grid-cols-1 gap-4 lg:grid-cols-3;
+}
+
+.tier {
+  @apply flex flex-col rounded-2xl border-t-4 border-brand-primary bg-white p-5;
+  box-shadow: 0 12px 32px rgb(16 24 40 / 0.08);
+}
+
+.tierPrice {
+  @apply text-3xl font-bold text-brand-secondary;
+  font-family: var(--font-display);
+}
+
+.tierPeriod {
+  @apply text-sm font-semibold text-black/60;
+}
+
+.tierName {
+  @apply mt-2 text-sm font-bold uppercase tracking-[0.12em] text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.tierTagline {
+  @apply mt-2 text-base font-semibold text-black;
+  font-family: var(--font-body);
+}
+
+.tierList {
+  @apply mt-4 flex flex-1 list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-black/80 marker:text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.terms {
+  @apply mt-6 rounded-2xl bg-brand-secondary p-5 text-base leading-relaxed text-white;
+  font-family: var(--font-body);
+}
+
+.profile {
+  @apply mt-8 grid grid-cols-1 items-start gap-8 md:grid-cols-[12rem_1fr];
+}
+
+.photo {
+  @apply h-48 w-48 rounded-full object-cover;
+  box-shadow: 0 12px 28px rgb(16 24 40 / 0.16);
+}
+
+.profileName {
+  @apply text-2xl font-bold text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.profileTitle {
+  @apply mt-1 text-base font-semibold text-black/70;
+  font-family: var(--font-body);
+}
+
+.profileLinks {
+  @apply mt-3 flex flex-wrap gap-4 text-sm font-semibold;
+  font-family: var(--font-body);
+}
+
+.profileLinks a {
+  @apply inline-flex min-h-11 items-center text-brand-secondary underline underline-offset-4;
+  overflow-wrap: anywhere;
+}
+
+.profileLinks a:focus-visible,
+.researchLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.experience {
+  @apply mt-6 flex flex-col gap-4;
+}
+
+.role {
+  @apply text-base font-bold text-black;
+  font-family: var(--font-body);
+}
+
+.roleMeta {
+  @apply text-sm font-semibold text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.roleDetail {
+  @apply mt-1 text-sm leading-relaxed text-black/75;
+  font-family: var(--font-body);
+}
+
+.stats {
+  @apply mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5;
+}
+
+.stat {
+  @apply rounded-2xl bg-white p-4;
+  box-shadow: 0 10px 24px rgb(16 24 40 / 0.08);
+}
+
+.statValue {
+  @apply text-2xl font-bold text-brand-secondary;
+  font-family: var(--font-display);
+}
+
+.statLabel {
+  @apply mt-1 text-sm leading-snug text-black/75;
+  font-family: var(--font-body);
+}
+
+.close {
+  @apply relative isolate overflow-hidden bg-brand-secondary text-white;
+  padding-block: var(--section-space-compact);
+  padding-inline: var(--layout-gutter);
+}
+
+.closeInner {
+  @apply mx-auto flex w-full max-w-6xl flex-col items-start;
+}
+
+.closeTitle {
+  @apply max-w-4xl text-3xl leading-tight font-bold text-white md:text-5xl;
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.closeCopy {
+  @apply mt-4 max-w-2xl text-lg leading-relaxed text-white/92;
+  font-family: var(--font-body);
+}
+
+@media (max-width: 767px) {
+  .heroInner {
+    padding-top: calc(var(--site-header-height, 4.75rem) + var(--space-6));
+  }
+
+  .heroTitle {
+    font-size: 1.85rem;
+  }
+
+  .actions,
+  .actions :global(a) {
+    width: 100%;
+  }
+
+  .secondaryLink {
+    width: 100%;
+  }
+}

@@ -51,6 +51,14 @@ export const staticSeoRoutes = [
     image: "/prompt-images/romega-talent.png",
   },
   {
+    path: "/fractional-sales",
+    title: "Fractional Sales & Business Development",
+    description:
+      "Fractional U.S. sales and business development for semiconductor, AI infrastructure, photonics, and deep-tech companies.",
+    priority: 0.9,
+    changeFrequency: "monthly",
+  },
+  {
     path: "/market-research",
     title: "Market Research",
     description: "Research and analysis from the Romega team on the markets and technologies shaping business growth.",
