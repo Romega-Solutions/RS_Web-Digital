@@ -6,6 +6,9 @@ import { buildSecurityHeaders } from "./src/lib/security-headers.ts";
 const nextConfig: NextConfig = {
   // Do not announce the framework in an X-Powered-By header.
   poweredByHeader: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   async headers() {
     return [
       {
