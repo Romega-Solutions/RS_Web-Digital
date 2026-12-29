@@ -271,11 +271,11 @@
   }
 
   .dots {
-    @apply flex-nowrap gap-1;
+    @apply flex-wrap gap-0;
   }
 
   .dot {
-    @apply h-11 w-11;
+    @apply h-11 w-11 shrink-0;
   }
 
   .dot::after {
@@ -288,19 +288,12 @@
 
 }
 
-/* At 280px the controls row is ~232px wide; 44px arrows plus three 44px dots
-   only fit when the gaps collapse. */
+/* Below 360px the controls row cannot hold two 44px arrows and five 44px dots.
+   Dots already wrap and stay 44px; collapse the remaining gaps so the arrows
+   keep their full tap targets. */
 @media (max-width: 359px) {
   .controls {
     @apply gap-1;
-  }
-
-  .dots {
-    @apply gap-0;
-  }
-
-  .dot {
-    @apply shrink-0;
   }
 }
 
