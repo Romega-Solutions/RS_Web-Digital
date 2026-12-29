@@ -17,31 +17,46 @@ type TeamCarouselProps = {
   onMemberClick?: (member: TeamMember) => void;
 };
 
-function getCircularDistance(index: number, currentIndex: number, length: number) {
-  const directDistance = Math.abs(index - currentIndex);
+const CENTER_SLOT = 3;
 
-  return Math.min(directDistance, length - directDistance);
+function getViewportSlotCount() {
+  if (typeof window === "undefined") {
+    return 1;
+  }
+
+  if (window.matchMedia("(min-width: 1340px)").matches) {
+    return 7;
+  }
+
+  if (window.matchMedia("(min-width: 1024px)").matches) {
+    return 5;
+  }
+
+  if (window.matchMedia("(min-width: 640px)").matches) {
+    return 3;
+  }
+
+  return 1;
 }
 
 export function TeamCarousel({ onMemberClick }: TeamCarouselProps) {
-  const [currentIndex, setCurrentIndex] = useState(2);
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const [maxDotDistance, setMaxDotDistance] = useState(2);
+  const [visibleCount, setVisibleCount] = useState(1);
 
   useEffect(() => {
-    const updateDotRange = () => {
-      const isMobile = window.matchMedia("(max-width: 639px)").matches;
-      setMaxDotDistance(isMobile ? 1 : 2);
+    const updateVisibleCount = () => {
+      setVisibleCount(Math.min(getViewportSlotCount(), TEAM_MEMBERS.length));
     };
 
-    updateDotRange();
-    window.addEventListener("resize", updateDotRange);
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
 
     return () => {
-      window.removeEventListener("resize", updateDotRange);
+      window.removeEventListener("resize", updateVisibleCount);
     };
   }, []);
 
@@ -118,13 +133,15 @@ export function TeamCarousel({ onMemberClick }: TeamCarouselProps) {
     }
   };
 
-  const visibleMembers = Array.from({ length: 7 }, (_, offset) => {
-    const relativePosition = offset - 3;
-    const index = (currentIndex + relativePosition + TEAM_MEMBERS.length) % TEAM_MEMBERS.length;
+  const startPosition = CENTER_SLOT - Math.floor(visibleCount / 2);
+  const visibleMembers = Array.from({ length: visibleCount }, (_, offset) => {
+    const relativePosition = offset - Math.floor(visibleCount / 2);
+    const index =
+      (currentIndex + relativePosition + TEAM_MEMBERS.length) % TEAM_MEMBERS.length;
 
     return {
       member: TEAM_MEMBERS[index],
-      position: offset,
+      position: startPosition + offset,
     };
   });
 
@@ -152,20 +169,16 @@ export function TeamCarousel({ onMemberClick }: TeamCarouselProps) {
         >
           <div ref={trackRef} className={styles.track}>
             {visibleMembers.map(({ member, position }) => {
-              const isCenter = position === 3;
+              const isCenter = position === CENTER_SLOT;
               const positionClass = styles[`item--position-${position}`];
               const centerClass = isCenter ? styles["item--center"] : "";
 
               return (
                 <div
-                  key={`${member.id}-${position}`}
+                  key={member.id}
                   className={`${styles.item} ${positionClass} ${centerClass}`}
                 >
-                  <div
-                    className={`${styles.card} ${
-                      member.id === "rich-salvador" ? styles["card--white-bg"] : ""
-                    }`}
-                  >
+                  <div className={styles.card}>
                     <a
                       href={member.image}
                       target="_blank"
@@ -220,17 +233,12 @@ export function TeamCarousel({ onMemberClick }: TeamCarouselProps) {
           <div className={styles.dots}>
             {TEAM_MEMBERS.map((member, index) => {
               const isActive = index === currentIndex;
-              const isMobileHidden =
-                getCircularDistance(index, currentIndex, TEAM_MEMBERS.length) >
-                maxDotDistance;
 
               return (
                 <button
                   key={member.id}
                   type="button"
-                  className={`${styles.dot} ${isActive ? styles["dot--active"] : ""} ${
-                    isMobileHidden ? styles["dot--hidden"] : ""
-                  }`}
+                  className={`${styles.dot} ${isActive ? styles["dot--active"] : ""}`}
                   onClick={() => goToSlide(index)}
                   aria-label={`Go to ${member.name}`}
                   aria-current={isActive ? "true" : "false"}

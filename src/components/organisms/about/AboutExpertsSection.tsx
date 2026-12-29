@@ -15,6 +15,7 @@ export function AboutExpertsSection() {
         isOpen={selectedMember !== null}
         member={selectedMember}
         onClose={() => setSelectedMember(null)}
+        onOtherMemberClick={setSelectedMember}
       />
     </>
   );
