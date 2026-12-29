@@ -56,6 +56,16 @@ export const TEAM_MEMBERS: TeamMember[] = [
     linkedin: "https://www.linkedin.com/",
   },
   {
+    id: "cita-ignacio",
+    name: "Cita Ignacio",
+    title: "Client & Sales Manager",
+    role: "Client & Sales Manager",
+    image: "/images/about/cita-ignacio.jpg",
+    bio: "Client and sales manager.",
+    expertise: [],
+    achievements: [],
+  },
+  {
     id: "eliza-mae-perez",
     name: "Eliza Mae F. Perez",
     title: "Bookkeeper",
