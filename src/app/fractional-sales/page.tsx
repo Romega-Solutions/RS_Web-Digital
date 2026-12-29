@@ -38,11 +38,6 @@ export default function FractionalSalesRoute() {
         url: absoluteUrl("/fractional-sales"),
         provider: { "@id": absoluteUrl("/#organization") },
         areaServed: { "@type": "Country", name: "United States" },
-        offers: [
-          { "@type": "Offer", name: "Cold Outreach", price: "1000", priceCurrency: "USD" },
-          { "@type": "Offer", name: "Cold + Warm Outreach", price: "3000", priceCurrency: "USD" },
-          { "@type": "Offer", name: "Strategic Growth", price: "5000", priceCurrency: "USD" },
-        ],
       },
     ],
   };

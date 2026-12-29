@@ -29,7 +29,7 @@ export const services = [
   {
     title: "Senior U.S. business-development leadership",
     detail:
-      "A senior seller embedded directly into your team at a fraction of full-time cost — month-to-month, no equity dilution, no long-term lock-in.",
+      "A senior seller embedded directly into your team at a fraction of full-time cost — no equity dilution, no long-term lock-in.",
   },
   {
     title: "Target-account strategy",
@@ -87,7 +87,7 @@ export const engagementTiers = [
   {
     price: "$1,000",
     name: "Cold Outreach",
-    tagline: "Focused prospecting and pipeline creation",
+    tagline: "Focused prospecting & pipeline creation",
     includes: [
       "Cold outreach only",
       "Target-account research and contact identification",
@@ -102,11 +102,10 @@ export const engagementTiers = [
     price: "$3,000",
     name: "Cold + Warm Outreach",
     tagline: "Access to Robbie's trusted industry network",
-    featured: true,
     includes: [
-      "Everything in the $1,000 tier",
+      "Everything in the $1K tier",
       "Warm outreach through Robbie's trusted professional network",
-      "About 3,000 industry contacts across about 700 current and former client and account relationships",
+      "~3,000 industry contacts across ~700 current/former client and account relationships",
       "Relationship-led outreach to people Robbie knows directly",
       "Executive introductions where appropriate",
       "Broader account coverage and active follow-up",
@@ -116,13 +115,13 @@ export const engagementTiers = [
   {
     price: "$5,000",
     name: "Strategic Growth",
-    tagline: "Higher-touch fractional business-development leadership",
+    tagline: "Higher-touch fractional BD leadership",
     includes: [
-      "Everything in the $3,000 tier",
+      "Everything in the $3K tier",
       "Higher-touch account strategy and deal support",
       "Broader executive engagement and opportunity follow-through",
       "A reasonable, mutually agreed monthly quota",
-      "One strategy call with Robbie per month",
+      "1 strategy call with Robbie per month",
       "Commercial feedback, prioritization, and next-step guidance",
       "Best fit for companies seeking active U.S. growth support",
     ],
@@ -200,10 +199,32 @@ export const proofPoints = [
   { value: "$1M+", label: "In annual new business" },
   { value: "25+", label: "New logos yearly" },
   { value: "~95%", label: "Renewal rate over five consecutive years at Informa Tech (Omdia)" },
-  { value: "~3,000", label: "Industry contacts across about 700 client and account relationships" },
+  { value: "~3,000", label: "Industry contacts across ~700 current/former client and account relationships" },
 ] as const;
 
 export const closing = {
   title: "Let's open your next enterprise account.",
   copy: "If you're scaling enterprise sales, entering a new market, or building predictable pipeline — let's talk.",
+  support:
+    "Talk with us about entering the U.S. market or generating qualified opportunities for your company.",
+} as const;
+
+export const pageCopy = {
+  eyebrow: "Fractional Sales & Business Development",
+  primaryCta: { label: "Book a consultation", href: "/contact" },
+  secondaryCta: { label: "See engagement options", href: "#engagement-options" },
+  whyHeading: "The sales leadership gap",
+  servicesHeading: "What we deliver",
+  servicesLead:
+    "Embedded, not advisory. Robbie works inside the commercial motion — prospecting, meetings, and follow-through — rather than handing over a plan and leaving.",
+  howHeading: "How we work",
+  researchLead:
+    "Market research and analyst support for semiconductors, AI infrastructure, photonics, and data centers sits alongside this work.",
+  researchCta: { label: "Read the market research", href: "/market-research" },
+  verticalsHeading: "Industries we focus on",
+  engagementHeading: "Engagement options",
+  engagementLead: "Choose the level of access and involvement that fits your goals.",
+  leadershipHeading: "Leadership",
+  educationHeading: "Education",
+  trackRecordHeading: "Track record",
 } as const;

@@ -11,6 +11,7 @@ import {
   fractionalSalesSupportLine,
   howWeWork,
   overallMessage,
+  pageCopy,
   problemCopy,
   proofPoints,
   robbieProfile,
@@ -25,40 +26,44 @@ export function FractionalSalesPage() {
     <>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
-          <p className={styles.eyebrow}>Fractional Sales & Business Development</p>
+          <p className={styles.eyebrow}>{pageCopy.eyebrow}</p>
           <h1 className={styles.heroTitle}>{fractionalSalesHeadline}</h1>
           <p className={styles.heroCopy}>{fractionalSalesSubhead}</p>
           <p className={styles.heroNote}>{fractionalSalesSupportLine}</p>
           <div className={styles.actions}>
-            <AppButton href="/contact" variant="primary" size="lg">
-              Book a consultation
+            <AppButton href={pageCopy.primaryCta.href} variant="primary" size="lg">
+              {pageCopy.primaryCta.label}
             </AppButton>
-            <a className={styles.secondaryLink} href="#engagement-options">
-              See engagement options
+            <a className={styles.secondaryLink} href={pageCopy.secondaryCta.href}>
+              {pageCopy.secondaryCta.label}
             </a>
           </div>
-          <p className={styles.theme}>
+          <ol className={styles.theme} aria-label="How Romega turns insight into revenue">
             {themeSteps.map((step, index) => (
-              <span key={step}>
-                {index > 0 ? <span className={styles.themeArrow}> → </span> : null}
+              <li key={step}>
+                {index > 0 ? (
+                  <span className={styles.themeArrow} aria-hidden="true">
+                    →
+                  </span>
+                ) : null}
                 <span className={styles.themeStep}>{step}</span>
-              </span>
+              </li>
             ))}
-          </p>
+          </ol>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="why-romega">
         <div className={styles.inner}>
           <h2 id="why-romega" className={styles.heading}>
-            The sales leadership gap
+            {pageCopy.whyHeading}
           </h2>
           <div className={styles.stack}>
             {problemCopy.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
             <p>{advantageStatement}</p>
-            <p>{overallMessage}</p>
+            <p className={styles.message}>{overallMessage}</p>
           </div>
         </div>
       </section>
@@ -66,11 +71,9 @@ export function FractionalSalesPage() {
       <section className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="what-we-deliver">
         <div className={styles.inner}>
           <h2 id="what-we-deliver" className={styles.heading}>
-            What we deliver
+            {pageCopy.servicesHeading}
           </h2>
-          <p className={styles.lead}>
-            Embedded, not advisory. Robbie works inside the commercial motion — prospecting, meetings, and follow-through — rather than handing over a plan and leaving.
-          </p>
+          <p className={styles.lead}>{pageCopy.servicesLead}</p>
           <div className={styles.cardGrid}>
             {services.map((service) => (
               <article key={service.title} className={styles.card}>
@@ -79,26 +82,23 @@ export function FractionalSalesPage() {
               </article>
             ))}
           </div>
-          <h3 className={`${styles.heading} mt-10 text-2xl`}>How we work</h3>
+          <h3 className={styles.subheading}>{pageCopy.howHeading}</h3>
           <ul className={styles.workList}>
             {howWeWork.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          <p className={styles.lead}>
-            Market research and analyst support for semiconductors, AI infrastructure, photonics, and data centers sits alongside this work.{" "}
-            <Link className={styles.researchLink} href="/market-research">
-              Read the market research
-            </Link>
-            .
-          </p>
+          <p className={styles.lead}>{pageCopy.researchLead}</p>
+          <Link className={styles.researchLink} href={pageCopy.researchCta.href}>
+            {pageCopy.researchCta.label}
+          </Link>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="verticals">
         <div className={styles.inner}>
           <h2 id="verticals" className={styles.heading}>
-            Industries we focus on
+            {pageCopy.verticalsHeading}
           </h2>
           <ul className={styles.pills}>
             {verticals.map((vertical) => (
@@ -117,21 +117,16 @@ export function FractionalSalesPage() {
       >
         <div className={styles.inner}>
           <h2 id="engagement-heading" className={styles.heading}>
-            Engagement options
+            {pageCopy.engagementHeading}
           </h2>
-          <p className={styles.lead}>
-            Choose the level of access and involvement that fits your goals. Prices are monthly retainers.
-          </p>
+          <p className={styles.lead}>{pageCopy.engagementLead}</p>
           <div className={styles.tiers}>
             {engagementTiers.map((tier) => (
-              <article
-                key={tier.name}
-                className={`${styles.tier} ${"featured" in tier && tier.featured ? styles.tierFeatured : ""}`}
-              >
+              <article key={tier.name} className={styles.tier}>
                 <p className={styles.tierPrice}>
                   {tier.price} <span className={styles.tierPeriod}>/ month</span>
                 </p>
-                <p className={styles.tierName}>{tier.name}</p>
+                <h3 className={styles.tierName}>{tier.name}</h3>
                 <p className={styles.tierTagline}>{tier.tagline}</p>
                 <ul className={styles.tierList}>
                   {tier.includes.map((item) => (
@@ -148,7 +143,7 @@ export function FractionalSalesPage() {
       <section className={styles.section} aria-labelledby="leadership">
         <div className={styles.inner}>
           <h2 id="leadership" className={styles.heading}>
-            Leadership
+            {pageCopy.leadershipHeading}
           </h2>
           <div className={styles.profile}>
             <Image
@@ -156,6 +151,7 @@ export function FractionalSalesPage() {
               alt={robbieProfile.imageAlt}
               width={512}
               height={512}
+              sizes="12rem"
               className={styles.photo}
             />
             <div>
@@ -179,7 +175,7 @@ export function FractionalSalesPage() {
                   </li>
                 ))}
               </ul>
-              <h3 className={`${styles.heading} mt-8 text-2xl`}>Education</h3>
+              <h3 className={styles.subheading}>{pageCopy.educationHeading}</h3>
               <ul className={styles.workList}>
                 {robbieProfile.education.map((item) => (
                   <li key={item}>{item}</li>
@@ -193,7 +189,7 @@ export function FractionalSalesPage() {
       <section className={`${styles.section} ${styles.sectionAlt}`} aria-labelledby="track-record">
         <div className={styles.inner}>
           <h2 id="track-record" className={styles.heading}>
-            Track record
+            {pageCopy.trackRecordHeading}
           </h2>
           <ul className={styles.stats}>
             {proofPoints.map((point) => (
@@ -212,11 +208,12 @@ export function FractionalSalesPage() {
             {closing.title}
           </h2>
           <p className={styles.closeCopy}>{closing.copy}</p>
+          <p className={styles.closeCopy}>{closing.support}</p>
           <div className={styles.actions}>
-            <AppButton href="/contact" variant="primary" size="lg">
-              Book a consultation
+            <AppButton href={pageCopy.primaryCta.href} variant="primary" size="lg">
+              {pageCopy.primaryCta.label}
             </AppButton>
-            <a className={styles.secondaryLink} href={`mailto:${robbieProfile.email}`}>
+            <a className={`${styles.secondaryLink} ${styles.emailLink}`} href={`mailto:${robbieProfile.email}`}>
               {robbieProfile.email}
             </a>
           </div>

@@ -57,7 +57,11 @@
   box-shadow: 0 16px 36px rgb(16 24 40 / 0.16);
 }
 
-.featured:hover,
+.featured:hover .featuredCta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .featured:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;

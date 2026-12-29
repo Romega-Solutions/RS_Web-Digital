@@ -3,6 +3,7 @@
 .hero {
   @apply relative isolate overflow-hidden bg-brand-secondary text-white;
   min-height: var(--page-hero-min-height);
+  padding-inline: var(--layout-gutter);
 }
 
 .heroInner {
@@ -10,7 +11,6 @@
   min-height: var(--page-hero-content-min-height);
   padding-top: calc(var(--site-header-height, 5rem) + var(--space-7));
   padding-bottom: var(--space-8);
-  padding-inline: var(--layout-gutter);
 }
 
 .eyebrow {
@@ -44,16 +44,29 @@
   font-family: var(--font-poppins), "Poppins", sans-serif;
 }
 
-.secondaryLink:hover,
+.secondaryLink:hover {
+  background: rgb(255 255 255 / 0.12);
+}
+
 .secondaryLink:focus-visible {
   background: rgb(255 255 255 / 0.12);
   outline: 2px solid var(--color-primary);
   outline-offset: 3px;
 }
 
+.emailLink {
+  @apply normal-case;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
 .theme {
   @apply mt-8 flex flex-wrap items-center gap-2 text-sm font-semibold text-white/90;
   font-family: var(--font-body);
+}
+
+.theme li {
+  @apply flex items-center gap-2;
 }
 
 .themeStep {
@@ -68,6 +81,7 @@
   @apply bg-white text-black;
   padding-block: var(--section-space);
   padding-inline: var(--layout-gutter);
+  scroll-margin-top: var(--site-header-height, 5rem);
 }
 
 .sectionAlt {
@@ -82,6 +96,15 @@
   @apply text-3xl leading-tight font-bold text-brand-secondary md:text-[2.6rem];
   font-family: var(--font-body);
   text-wrap: balance;
+}
+
+.subheading {
+  @apply mt-10 text-2xl leading-tight font-bold text-brand-secondary;
+  font-family: var(--font-body);
+}
+
+.message {
+  @apply border-l-4 border-brand-primary pl-4 font-semibold text-black/90;
 }
 
 .lead {
@@ -103,6 +126,10 @@
   box-shadow: 0 12px 32px rgb(16 24 40 / 0.08);
 }
 
+.card:last-child:nth-child(odd) {
+  @apply md:col-span-2;
+}
+
 .cardTitle {
   @apply text-lg font-bold text-brand-secondary;
   font-family: var(--font-body);
@@ -114,7 +141,7 @@
 }
 
 .workList {
-  @apply mt-6 grid list-disc grid-cols-1 gap-2 pl-5 text-base leading-relaxed text-black/85 marker:text-brand-secondary md:grid-cols-2;
+  @apply mt-4 grid list-disc grid-cols-1 gap-x-8 gap-y-2 pl-5 text-base leading-relaxed text-black/85 marker:text-brand-secondary md:grid-cols-2;
   font-family: var(--font-body);
 }
 
@@ -129,7 +156,7 @@
 }
 
 .researchLink {
-  @apply mt-6 inline-flex min-h-11 items-center font-semibold text-brand-secondary underline underline-offset-4;
+  @apply mt-2 inline-flex min-h-11 self-start items-center font-semibold text-brand-secondary underline underline-offset-4;
 }
 
 .tiers {
@@ -137,14 +164,8 @@
 }
 
 .tier {
-  @apply flex flex-col rounded-2xl bg-white p-5;
+  @apply flex flex-col rounded-2xl border-t-4 border-brand-primary bg-white p-5;
   box-shadow: 0 12px 32px rgb(16 24 40 / 0.08);
-}
-
-.tierFeatured {
-  box-shadow:
-    inset 0 0 0 2px var(--color-primary),
-    0 16px 36px rgb(16 24 40 / 0.12);
 }
 
 .tierPrice {
@@ -202,6 +223,13 @@
 
 .profileLinks a {
   @apply inline-flex min-h-11 items-center text-brand-secondary underline underline-offset-4;
+  overflow-wrap: anywhere;
+}
+
+.profileLinks a:focus-visible,
+.researchLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .experience {
@@ -249,11 +277,11 @@
 }
 
 .closeInner {
-  @apply mx-auto flex w-full max-w-4xl flex-col items-start;
+  @apply mx-auto flex w-full max-w-6xl flex-col items-start;
 }
 
 .closeTitle {
-  @apply text-3xl leading-tight font-bold text-white md:text-5xl;
+  @apply max-w-4xl text-3xl leading-tight font-bold text-white md:text-5xl;
   font-family: var(--font-display);
   text-wrap: balance;
 }
