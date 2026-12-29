@@ -13,6 +13,7 @@ const routes = [
   { name: "services", path: "/services" },
   { name: "talent", path: "/talent" },
   { name: "careers", path: "/careers" },
+  { name: "fractional-sales", path: "/fractional-sales" },
   { name: "market-research", path: "/market-research" },
   { name: "market-research-article", path: "/market-research/where-the-watts-go" },
   { name: "contact", path: "/contact" },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AppButton } from "@/components/atoms/Button";
 import { ServiceCard } from "@/components/molecules/Card/ServiceCard";
 import { ScrollReveal } from "@/components/atoms/Motion";
@@ -18,6 +19,17 @@ export function ServicesSpotlight() {
             the people, insight, and support to move your business forward
             with confidence.
           </p>
+        </ScrollReveal>
+
+        <ScrollReveal variant="slideUp" delay={0.05} distance={16} className={styles.featuredWrap}>
+          <Link href="/fractional-sales" className={styles.featured}>
+            <span className={styles.featuredEyebrow}>New</span>
+            <span className={styles.featuredTitle}>Fractional Sales & Business Development</span>
+            <span className={styles.featuredCopy}>
+              Senior U.S. commercial support for semiconductor, AI infrastructure, photonics, and deep-tech companies.
+            </span>
+            <span className={styles.featuredCta}>Explore fractional sales</span>
+          </Link>
         </ScrollReveal>
 
         <div className={styles.grid}>

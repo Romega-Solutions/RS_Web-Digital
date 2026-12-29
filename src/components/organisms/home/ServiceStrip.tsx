@@ -66,6 +66,13 @@ const defaultItems: ServiceItem[] = [
       "Explore our full range of services designed to accelerate your growth",
   },
   {
+    label: "Fractional Sales",
+    href: "/fractional-sales",
+    icon: <MarketingIcon />,
+    tooltip:
+      "Fractional U.S. sales and business development for semiconductor, AI infrastructure, photonics, and deep-tech companies",
+  },
+  {
     label: "Talent Solutions",
     href: "/services#talent-solutions",
     icon: <TalentIcon />,

@@ -13,7 +13,8 @@ export type SiteHeaderActiveItem =
   | "Careers & Talents"
   | "Careers"
   | "Talent"
-  | "Market Research";
+  | "Market Research"
+  | "Fractional Sales";
 
 type SiteNavbarProps = {
   activeItem?: SiteHeaderActiveItem;
@@ -319,6 +320,13 @@ export function SiteNavbar({
             <span className="site-nav__link-text">Market Research</span>
           </Link>
 
+          <Link
+            href="/fractional-sales"
+            className={`${styles.navLink} ${activeItem === "Fractional Sales" ? styles.navLinkActive : ""}`}
+          >
+            <span className="site-nav__link-text">Fractional Sales</span>
+          </Link>
+
           <div
             className={`${styles.dropdown} ${styles.dropdownServices} ${isServicesDropdownOpen ? styles.dropdownOpen : ""}`}
             onMouseEnter={openServicesDropdown}
@@ -455,6 +463,13 @@ export function SiteNavbar({
           onClick={handleCloseMobileMenu}
         >
           Market Research
+        </Link>
+        <Link
+          href="/fractional-sales"
+          className={`${styles.navLink} ${styles.mobileLink} ${activeItem === "Fractional Sales" ? styles.navLinkActive : ""}`}
+          onClick={handleCloseMobileMenu}
+        >
+          Fractional Sales
         </Link>
         <div className={styles.mobileGroup}>
           <button

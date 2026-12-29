@@ -357,6 +357,23 @@
   }
 }
 
+/* Room for Market Research and Fractional Sales between 1024px and 1279px. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .menu {
+    gap: 0.15rem;
+  }
+
+  .navLink {
+    padding-inline: 0.4rem;
+    font-size: 0.78rem;
+  }
+
+  .cta {
+    padding-inline: 0.85rem;
+    font-size: 0.8rem;
+  }
+}
+
 /* Room for the Market Research link between 1024px and 1199px. */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .menu {
