@@ -10,6 +10,11 @@ const staticPages = [
   { path: "/", html: `${appDir}/index.html`, title: "Talent, Brand, and Operations Support | Romega Solutions" },
   { path: "/about", html: `${appDir}/about.html`, title: "About Us | Romega Solutions" },
   { path: "/services", html: `${appDir}/services.html`, title: "Our Services | Romega Solutions" },
+  {
+    path: "/fractional-sales",
+    html: `${appDir}/fractional-sales.html`,
+    title: "Fractional Sales &amp; Business Development | Romega Solutions",
+  },
   { path: "/careers", html: `${appDir}/careers.html`, title: "Careers | Romega Solutions" },
   { path: "/talent", html: `${appDir}/talent.html`, title: "Talent Pool | Romega Solutions" },
   { path: "/contact", html: null, title: "Contact Romega Solutions | Romega Solutions" },

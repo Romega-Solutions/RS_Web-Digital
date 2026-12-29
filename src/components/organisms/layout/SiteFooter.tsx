@@ -128,6 +128,9 @@ export function SiteFooter() {
                     <Link href="/services">Services</Link>
                   </li>
                   <li>
+                    <Link href="/fractional-sales">Fractional Sales</Link>
+                  </li>
+                  <li>
                     <Link href="/talent">Talent</Link>
                   </li>
                 </ul>
